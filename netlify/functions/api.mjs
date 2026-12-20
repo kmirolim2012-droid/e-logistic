@@ -75,7 +75,7 @@ export default async (req) => {
       const o = { id: uid(), cid: me.id, yuk: txt(b.yuk, 80), from: txt(b.from, 60), to: txt(b.to, 60), kg: +b.kg, narx: +b.narx, izoh: txt(b.izoh, 300), tur: txt(b.tur, 30) || "Umumiy", yd: txt(b.yd, 12), st: "new", did: null, ts: Date.now(), offers: [], date: new Date().toLocaleString("ru-RU", FMT) };
       if (!o.yuk || !o.from || !o.to || !(o.kg > 0) || !(o.narx > 0)) return E("Barcha majburiy maydonlarni to‘ldiring");
       const pt = (p) => Array.isArray(p) && p.length === 2 && p.every((x) => isFinite(+x)) ? p.map(Number) : null;
-      if (pt(b.a) && pt(b.b)) { o.a = pt(b.a); o.b = pt(b.b); if (+b.km > 0) o.km = Math.round(+b.km); }
+      if (pt(b.pa) && pt(b.pb)) { o.a = pt(b.pa); o.b = pt(b.pb); if (+b.km > 0) o.km = Math.round(+b.km); }
       orders.push(o); dirty.add("orders"); break;
     }
     case "take": {
